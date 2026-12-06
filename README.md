@@ -1,18 +1,27 @@
 # Final_Project_CISC_121
 
 **Step 1: Choosing a Problem and an Algorithm**
+
 I chose the _Shuttle Stop Crowd Ranking_ problem because it is a problem that I encounter every day due to the high volume of students who travel from West Campus to Main each morning. The merge sort algorithm fits my chosen problem because it is a stable sort and it guarantees a time complexity of O(n log n) regardless of how many bus stops or passengers are input, allowing consistency to be at the forefront. 
+
 The preconditions needed for this app to run are the numerical values of the number of passengers at the bus stops; there needs to be more than 0 passengers entering the bus, and there must be an input for all six bus stops included. 
+
 When this program is launched, the user will see six text boxes with prompts to enter the estimated number of passengers at each designated bus stop terminal, a button to reset the text boxes, and a button to analyze the passenger demand. When analyzed, it will rank the bus stops from highest to lowest number of passengers and show the merge sort steps it took to sort the inputs. Finally, at the bottom of the page, it shows a visualization of the passenger demand using a horizontal bar graph. This allows the user to easily see the relationship between every bus stop passenger count.
 
 **Step 2: Planning Using Computational Thinking**
+
 **Decomposition:** The smaller steps that form my chosen algorithm are that the program takes the input data and splits it in half until each numerical value is separated; then it compares and merges the values into the correct order one at a time until the final two halves are merged. With the newly sorted values, the program creates a numbered ranking from highest value to lowest. Finally, it uses this ranking to display both a visual and numerical representation of the data
 
 **Pattern Recognition:** This program repeatedly reaches, compares, and orders values using logical operators and compares the first index of each value; if it is the same, it moves to the next index until it finds the largest value. It continues this until all the values are sorted. It may have to complete this pattern up to 16 times in the worst case, O(n log n).
 
 **Abstraction:** The details of the process that should be shown to the user are the values that need to be input into the program for it to run and analyze the proper data sets, the brief pseudocode step-by-step process of the merge sort, and the final outputs of the process: the final ranking of bus stops and the final visualization. The details that should be discarded are the deeper mathematical comparisons used, app design preferences and settings, as well as the background information needed to be able to run the program and app: the packages used, conditions, and imported structures.
 
-**Algorithm Design:** Input --> processing --> output will flow to and from the user through many designated steps: 
+**Algorithm Design:** 
+
+Input --> processing --> output will flow to and from the user through many designated steps: 
+
 _Input:_ Simply instructs the user to enter the numerical values of the estimated number of passengers at each bus stop and supplies easily identifiable buttons to determine the next step: reset input values or analyze passenger demand 
+
 _Processing:_ While hiding the more complex sorting algorithm in the program, it continues to show the user a more simplified pseudocode version of the sorting steps. This allows the user to understand what the program is doing 'behind the scenes'.
+
 _Output:_ To allow the user to visualize the ranking of bus stop passenger quantities, the program outputs the numerical ranking of bus stops from highest passenger count to lowest, as well as creating a bar chart that makes it easy to visually identify the highest flow of passengers and the relationship between them.
