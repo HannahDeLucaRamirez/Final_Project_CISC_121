@@ -2,11 +2,11 @@
 
 **Step 1: Choosing a Problem and an Algorithm**
 
-I chose the _Shuttle Stop Crowd Ranking_ problem because it is a problem that I encounter every day due to the high volume of students who travel from West Campus to Main each morning. The merge sort algorithm fits my chosen problem because it is a stable sort and it guarantees a time complexity of O(n log n) regardless of how many bus stops or passengers are input, allowing consistency to be at the forefront. 
+I chose the _Shuttle Stop Crowd Ranking_ problem because it is a problem that I encounter every day due to the high volume of students who travel from West Campus to Main each morning. The merge sort algorithm fits my chosen problem because it is a stable sort, and it guarantees a time complexity of O(n log n) regardless of how many bus stops or passengers are input; though it may take longer and need more memory storage, it allows consistency to be at the forefront. 
 
-The preconditions needed for this app to run are the numerical values of the number of passengers at the bus stops; there needs to be more than 0 passengers entering the bus, and there must be an input for all six bus stops included. 
+The preconditions for this app to run are numerical values for the number of passengers at each bus stop; there must be more than 0 passengers entering the bus, and all six bus stops must be included. 
 
-When this program is launched, the user will see six text boxes with prompts to enter the estimated number of passengers at each designated bus stop terminal, a button to reset the text boxes, and a button to analyze the passenger demand. When analyzed, it will rank the bus stops from highest to lowest number of passengers and show the merge sort steps it took to sort the inputs. Finally, at the bottom of the page, it shows a visualization of the passenger demand using a horizontal bar graph. This allows the user to easily see the relationship between every bus stop passenger count.
+When this program is launched, the user will see six text boxes with prompts to enter the estimated number of passengers at each designated bus stop terminal, a button to reset the text boxes, and a button to analyze the passenger demand. When analyzed, it will rank the bus stops from highest to lowest number of passengers and show the merge sort steps it took to sort the inputs. Finally, at the bottom of the page, it shows a visualization of the passenger demand using a horizontal bar graph. This allows the user to easily see the relationship between every bus stop's passenger count.
 
 **Step 2: Planning Using Computational Thinking**
 
