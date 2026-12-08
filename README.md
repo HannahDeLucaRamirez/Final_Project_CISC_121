@@ -25,4 +25,5 @@ _Input:_ Simply instructs the user to enter the numerical values of the estimate
 _Processing:_ While hiding the more complex sorting algorithm in the program, it continues to show the user a more simplified pseudocode version of the sorting steps. This allows the user to understand what the program is doing 'behind the scenes'.
 
 _Output:_ To allow the user to visualize the ranking of bus stop passenger quantities, the program outputs the numerical ranking of bus stops from highest passenger count to lowest, as well as creating a bar chart that makes it easy to visually identify the highest flow of passengers and the relationship between them.
+
 <img width="490" height="625" alt="image" src="https://github.com/user-attachments/assets/a5e8c807-212e-478b-abd4-06cc86791d61" />
