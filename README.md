@@ -28,12 +28,13 @@ _Output:_ To allow the user to visualize the ranking of bus stop passenger quant
 
 <img width="490" height="625" alt="image" src="https://github.com/user-attachments/assets/a5e8c807-212e-478b-abd4-06cc86791d61" />
 
+# Project Links
 Project Application Launch Link: https://fd131f3cfbff071dec.gradio.live 
+Running the Program: [CISC_121_Final_Project_Run.zip](https://github.com/user-attachments/files/36242562/CISC_121_Final_Project_Run.zip)
+In this run, I tested false estimated numbers to see if the program returns accurate results; it successfully sorted and displayed the user input.
 
 # AI & Author Declaration 
 Microsoft. (2026). Microsoft Copilot [Large language model]. https://copilot.microsoft.com
 I used AI to help me with formatting the visual aspect of my application as well as asking questions I had about the software. I also used it to test different user inputs and edge cases. Finally, AI helped me add comments to my code to ensure easy readability 
 
-Running the Program: [CISC_121_Final_Project_Run.zip](https://github.com/user-attachments/files/36242562/CISC_121_Final_Project_Run.zip)
-In this run, I tested false estimated numbers to see if the program returns accurate results; it successfully sorted and displayed the user input.
 
