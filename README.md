@@ -27,3 +27,13 @@ _Processing:_ While hiding the more complex sorting algorithm in the program, it
 _Output:_ To allow the user to visualize the ranking of bus stop passenger quantities, the program outputs the numerical ranking of bus stops from highest passenger count to lowest, as well as creating a bar chart that makes it easy to visually identify the highest flow of passengers and the relationship between them.
 
 <img width="490" height="625" alt="image" src="https://github.com/user-attachments/assets/a5e8c807-212e-478b-abd4-06cc86791d61" />
+
+Project Application Launch Link: https://fd131f3cfbff071dec.gradio.live 
+
+# AI & Author Declaration 
+Microsoft. (2026). Microsoft Copilot [Large language model]. https://copilot.microsoft.com
+I used AI to help me with formatting the visual aspect of my application as well as asking questions I had about the software. I also used it to test different user inputs and edge cases. Finally, AI helped me add comments to my code to ensure easy readability 
+
+Running the Program: [CISC_121_Final_Project_Run.zip](https://github.com/user-attachments/files/36242562/CISC_121_Final_Project_Run.zip)
+In this run, I tested false estimated numbers to see if the program returns accurate results; it successfully sorted and displayed the user input.
+
