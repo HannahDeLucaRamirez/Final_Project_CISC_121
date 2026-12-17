@@ -1,0 +1,261 @@
+import gradio as gr
+
+# Store merge sort steps
+steps = []
+
+
+# ==========================
+# Merge Sort Algorithm
+# ==========================
+def merge_sort(data):
+    if len(data) <= 1:
+        return data
+
+    middle = len(data) // 2
+
+    left = merge_sort(data[:middle])
+    right = merge_sort(data[middle:])
+
+    merged = []
+
+    i = 0
+    j = 0
+
+    while i < len(left) and j < len(right):
+
+        # Compare passenger counts
+        if left[i][1] >= right[j][1]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+
+    # Save merge step
+    steps.append(merged.copy())
+
+    return merged
+
+
+# ==========================
+# Analysis Function
+# ==========================
+def analyze(
+    queens_west,
+    union_albert,
+    union_alfred,
+    grant_hall,
+    queens_kgh,
+    stuart_arch
+):
+    global steps
+    steps = []
+
+    values = [
+        queens_west,
+        union_albert,
+        union_alfred,
+        grant_hall,
+        queens_kgh,
+        stuart_arch
+    ]
+
+    # Validate inputs
+    for value in values:
+
+        if value is None:
+            return (
+                "⚠️ Please enter a passenger estimate for every shuttle stop.",
+                "",
+                ""
+            )
+
+        if value < 0:
+            return (
+                "⚠️ Passenger estimates cannot be negative.",
+                "",
+                ""
+            )
+
+    shuttle_stops = [
+        ("Queen's West Campus", queens_west),
+        ("Union & Albert", union_albert),
+        ("Union & Alfred", union_alfred),
+        ("Grant Hall", grant_hall),
+        ("Queen's & KGH", queens_kgh),
+        ("Stuart & Arch", stuart_arch)
+    ]
+
+    # Run Merge Sort
+    ranked = merge_sort(shuttle_stops)
+
+    # ==========================
+    # Merge Sort Steps Output
+    # ==========================
+    step_output = "🔄 MERGE SORT STEPS\n\n"
+
+    for step_num, step in enumerate(steps, start=1):
+
+        step_output += f"Step {step_num}\n"
+        step_output += "-" * 25 + "\n"
+
+        for stop, crowd in step:
+            step_output += f"{stop}: {crowd}\n"
+
+        step_output += "\n"
+
+    # ==========================
+    # Final Rankings
+    # ==========================
+    result = "🔴🟡🔵 FINAL SHUTTLE STOP RANKINGS 🔴🟡🔵\n\n"
+
+    for rank, (stop, crowd) in enumerate(ranked, start=1):
+        result += f"{rank}. {stop} - {crowd} passengers\n"
+
+    result += "\n🚌 RECOMMENDATION\n\n"
+    result += (
+        f"{ranked[0][0]} should receive the extra shuttle "
+        f"because it has the highest passenger demand "
+        f"({ranked[0][1]} passengers)."
+    )
+
+    # ==========================
+    # Bar Graph
+    # ==========================
+    max_value = max(crowd for _, crowd in ranked)
+
+    if max_value == 0:
+        max_value = 1
+
+    colors = [
+        "#FF0000",  # Red
+        "#FFD100",  # Yellow
+        "#0033A0",  # Blue
+        "#FF0000",
+        "#FFD100",
+        "#0033A0"
+    ]
+
+    chart = """
+    <h2 style='text-align:center; color:#FF0000;'>
+    📊 Passenger Demand Visualization
+    </h2>
+    """
+
+    for i, (stop, crowd) in enumerate(ranked):
+
+        width = max(10, int((crowd / max_value) * 100))
+
+        chart += f"""
+        <div style="margin-bottom:12px;">
+            <b>{stop}</b> ({crowd} passengers)
+
+            <div style="
+                background:{colors[i]};
+                width:{width}%;
+                color:black;
+                padding:10px;
+                border-radius:10px;
+                font-weight:bold;
+                text-align:center;
+                margin-top:4px;
+            ">
+                {crowd}
+            </div>
+        </div>
+        """
+
+    return result, step_output, chart
+
+
+# ==========================
+# CSS Theme
+# ==========================
+css = """
+.gradio-container {
+    background: linear-gradient(135deg, #0033A0, #FFD100);
+}
+
+h1 {
+    text-align: center;
+    color: #FF0000;
+}
+
+button {
+    background: #FF0000 !important;
+    color: #FFD100 !important;
+    border-radius: 12px !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+}
+
+label {
+    font-weight: bold !important;
+    color: #0033A0 !important;
+}
+"""
+
+
+# ==========================
+# User Interface
+# ==========================
+with gr.Blocks(css=css) as app:
+
+    gr.Markdown("""
+# 🚌 Queen's Campus Shuttle Demand Analyzer
+
+### 🔴 Enter passenger estimates.
+
+### 🟡 Merge Sort ranks the shuttle stops.
+
+### 🔵 The busiest stop is n extra shuttle.
+""")
+
+    with gr.Row():
+        queens_west = gr.Number(label="Queen's West Campus")
+        union_albert = gr.Number(label="Union & Albert")
+        union_alfred = gr.Number(label="Union & Alfred")
+
+    with gr.Row():
+        grant_hall = gr.Number(label="Grant Hall")
+        queens_kgh = gr.Number(label="Queen's & KGH")
+        stuart_arch = gr.Number(label="Stuart & Arch")
+
+    with gr.Row():
+        analyze_btn = gr.Button("🚍 Analyze Passenger Demand")
+
+    results_box = gr.Textbox(
+        label="Final Rankings",
+        lines=10
+    )
+
+    steps_box = gr.Textbox(
+        label="Merge Sort Steps",
+        lines=15
+    )
+
+    graph_box = gr.HTML(
+        label="Passenger Demand Graph"
+    )
+
+    analyze_btn.click(
+        fn=analyze,
+        inputs=[
+            queens_west,
+            union_albert,
+            union_alfred,
+            grant_hall,
+            queens_kgh,
+            stuart_arch
+        ],
+        outputs=[
+            results_box,
+            steps_box,
+            graph_box
+        ]
+    )
+
+app.launch()
