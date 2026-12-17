@@ -42,3 +42,9 @@ Step 1: Enter your estimated shuttle stop values into the corresponding text box
 Step 2: Click the 'Analyze Passenger Demand' button 
 Step 3: View the steps shown by the sorting algorithm and the bar chart showing the shuttle stop with the highest passenger demand 
 
+# Testing Documentation
+Proper values inputed: <img width="1827" height="725" alt="image" src="https://github.com/user-attachments/assets/9e2031b8-9746-483e-8fb4-b743bcfc0a65" />
+Negative values inputed: <img width="1828" height="685" alt="image" src="https://github.com/user-attachments/assets/5d3f4ae3-429e-4376-af6d-37f0bd85bb4f" />
+Empty estimate box: <img width="1827" height="680" alt="image" src="https://github.com/user-attachments/assets/18efe509-1aec-4893-989c-8a899e6207a2" />
+
+
