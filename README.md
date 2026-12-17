@@ -37,4 +37,8 @@ In this run, I tested false estimated numbers to see if the program returns accu
 Microsoft. (2026). Microsoft Copilot [Large language model]. https://copilot.microsoft.com
 I used AI to help me with formatting the visual aspect of my application as well as asking questions I had about the software. I also used it to test different user inputs and edge cases. Finally, AI helped me add comments to my code to ensure easy readability 
 
+# Set up and Run Instructions 
+Step 1: Enter your estimated shuttle stop values into the corresponding text boxes, or use the arrows to add/subtract the value 
+Step 2: Click the 'Analyze Passenger Demand' button 
+Step 3: View the steps shown by the sorting algorithm and the bar chart showing the shuttle stop with the highest passenger demand 
 
